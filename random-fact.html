@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Trivia Facts</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+        }
+        #fact-container {
+            text-align: center;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div id="fact-container">
+        <h1>Random Trivia Fact</h1>
+        <p id="fact-display">Click the button to get a random fact!</p>
+        <button id="new-fact-button">New Fact</button>
+    </div>
+    <script>
+        const facts = [
+            'Honey never spoils.',
+            'A group of flamingos is called a "flamboyance."',
+            'Bananas are berries, but strawberries are not.',
+            'The Eiffel Tower can be 15 cm taller during the summer.',
+            'A jiffy is an actual unit of time: 1/100th of a second.',
+            'Octopuses have three hearts.',
+            'The unicorn is the national animal of Scotland.',
+            'Cows have best friends and get stressed when they are separated.',
+            'Banging your head against a wall for one hour burns 150 calories.',
+            'Peanuts are not nuts; they grow in the ground, making them legumes.'
+        ];
+
+        function getRandomFact() {
+            const randomIndex = Math.floor(Math.random() * facts.length);
+            return facts[randomIndex];
+        }
+
+        document.getElementById('new-fact-button').addEventListener('click', function() {
+            document.getElementById('fact-display').textContent = getRandomFact();
+        });
+    </script>
+</body>
+</html>
